@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.xlsx binary
+*.zip binary
+# Preserve original third-party encodings, line endings and whitespace byte-for-byte.
+data/raw/** -text -whitespace
