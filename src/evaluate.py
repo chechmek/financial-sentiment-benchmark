@@ -79,9 +79,11 @@ def calculate_metrics(records):
 
 
 class RouterError(RuntimeError):
-    def __init__(self, message, fatal=False):
+    def __init__(self, message, fatal=False, request_sent=True, billed_cost_usd=None):
         super().__init__(message)
         self.fatal = fatal
+        self.request_sent = request_sent
+        self.billed_cost_usd = billed_cost_usd
 
 
 class OpenRouterClient:
@@ -97,7 +99,8 @@ class OpenRouterClient:
                 result = json.load(response)
         except HTTPError as exc:
             # Do not dump headers, credentials or untrusted provider error bodies.
-            raise RouterError(f"HTTP {exc.code}: {exc.reason}", fatal=exc.code in (400, 401, 402, 403, 404, 429)) from exc
+            raise RouterError(f"HTTP {exc.code}: {exc.reason}", fatal=exc.code in (400, 401, 402, 403, 404, 429),
+                              billed_cost_usd=0.0 if exc.code == 429 else None) from exc
         except (URLError, TimeoutError, ValueError, OSError) as exc:
             raise RouterError(f"Transport/JSON error ({type(exc).__name__}); billing may be unknown", fatal=True) from exc
         if not isinstance(result, dict):
@@ -155,8 +158,11 @@ def load_plan(config_path, dataset_names=None, model_names=None, prompt_names=No
 
 
 def make_payload(config, model, prompt, text):
-    return {**config.get("parameters", {}), **model.get("parameters", {}),
-            "model": model["id"], "stream": False, "provider": config["provider"],
+    parameters = {**config.get("parameters", {}), **model.get("parameters", {})}
+    # A null per-model override removes a parameter unsupported by that model.
+    parameters = {k: v for k, v in parameters.items() if v is not None}
+    return {**parameters,
+            "model": model["id"], "stream": False, "provider": model.get("provider", config["provider"]),
             "messages": [{"role": "system", "content": prompt["system"]},
                          {"role": "user", "content": prompt["user"].replace("{text}", text)}]}
 
@@ -167,11 +173,14 @@ def number_or_none(value):
 
 def evaluate_one(client, payload, row, dataset, model_name, prompt_name, request_key):
     start = time.perf_counter()
-    response, error, fatal = {}, None, False
+    response, error, fatal, rejected_cost = {}, None, False, None
     try:
         response = client.complete(payload)
     except RouterError as exc:
+        if not exc.request_sent:
+            raise
         error, fatal = str(exc), exc.fatal
+        rejected_cost = exc.billed_cost_usd
     choices = response.get("choices")
     choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
     message = choice.get("message")
@@ -193,10 +202,11 @@ def evaluate_one(client, payload, row, dataset, model_name, prompt_name, request
                   prompt_name=prompt_name, gold_label=row["label"], label_status=row.get("label_status"),
                   text_type=row.get("text_type"), prediction=prediction, status=status,
                   correct=prediction == row["label"], error=error,
-                  latency_seconds=time.perf_counter() - start,
+                  latency_seconds=response.get("client_transport_seconds", time.perf_counter() - start),
+                  wall_seconds=time.perf_counter() - start,
                   prompt_tokens=number_or_none(usage.get("prompt_tokens")),
                   completion_tokens=number_or_none(usage.get("completion_tokens")),
-                  cost_usd=number_or_none(usage.get("cost")),
+                  cost_usd=number_or_none(usage.get("cost", rejected_cost)),
                   finish_reason=finish_reason, response=response,
                   created_at=datetime.now(timezone.utc).isoformat())
     return record, fatal

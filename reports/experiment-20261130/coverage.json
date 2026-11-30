@@ -1,0 +1,93 @@
+{
+  "budget_limited": true,
+  "shared_items": {
+    "phrasebank_test": 183,
+    "recent_news": 76
+  },
+  "original_runs": [
+    {
+      "model": "fable-5.2",
+      "dataset": "recent_news",
+      "planned_n": 76,
+      "n": 76,
+      "complete": true
+    },
+    {
+      "model": "fable-5.2",
+      "dataset": "phrasebank_test",
+      "planned_n": 200,
+      "n": 183,
+      "complete": false
+    },
+    {
+      "model": "gemini-flash",
+      "dataset": "recent_news",
+      "planned_n": 76,
+      "n": 76,
+      "complete": true
+    },
+    {
+      "model": "gemini-flash",
+      "dataset": "phrasebank_test",
+      "planned_n": 200,
+      "n": 200,
+      "complete": true
+    },
+    {
+      "model": "gemma-12b",
+      "dataset": "recent_news",
+      "planned_n": 76,
+      "n": 76,
+      "complete": true
+    },
+    {
+      "model": "gemma-12b",
+      "dataset": "phrasebank_test",
+      "planned_n": 200,
+      "n": 200,
+      "complete": true
+    },
+    {
+      "model": "gemma-1b-local",
+      "dataset": "recent_news",
+      "planned_n": 76,
+      "n": 76,
+      "complete": true
+    },
+    {
+      "model": "gemma-1b-local",
+      "dataset": "phrasebank_test",
+      "planned_n": 200,
+      "n": 200,
+      "complete": true
+    },
+    {
+      "model": "gemma-27b",
+      "dataset": "recent_news",
+      "planned_n": 76,
+      "n": 76,
+      "complete": true
+    },
+    {
+      "model": "gemma-27b",
+      "dataset": "phrasebank_test",
+      "planned_n": 200,
+      "n": 200,
+      "complete": true
+    },
+    {
+      "model": "gemma-4b",
+      "dataset": "recent_news",
+      "planned_n": 76,
+      "n": 76,
+      "complete": true
+    },
+    {
+      "model": "gemma-4b",
+      "dataset": "phrasebank_test",
+      "planned_n": 200,
+      "n": 200,
+      "complete": true
+    }
+  ]
+}

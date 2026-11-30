@@ -46,6 +46,19 @@ class CleaningTests(unittest.TestCase):
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_frontier_prompt_set_has_shared_definitions_and_no_test_data(self):
+        plan = load_plan(ROOT / "configs/frontier_prompts.json", limit=2)
+        self.assertEqual(len(plan["prompts"]), 8)
+        self.assertEqual(set(plan["datasets"]), {"phrasebank"})
+        self.assertTrue(all(r["split"] == "validation" for r in plan["datasets"]["phrasebank"]))
+        common = plan["prompts"][0]["system"]
+        self.assertTrue(all(p["system"].startswith(common) for p in plan["prompts"]))
+        self.assertTrue(all(p["user"].count("{text}") == 1 for p in plan["prompts"]))
+        payload = make_payload(plan["config"], plan["models"][0], plan["prompts"][0], "Example news")
+        self.assertNotIn("temperature", payload)
+        self.assertEqual(payload["reasoning"]["effort"], "max")
+        self.assertEqual(payload["max_tokens"], 2048)
+
     def test_strict_label_parsing(self):
         self.assertEqual(parse_label(" Positive \n"), "positive")
         self.assertEqual(parse_label('{"label":"neutral"}'), "neutral")

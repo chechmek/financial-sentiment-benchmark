@@ -2,7 +2,35 @@
 
 AI in Finance course project: classify financial news sentiment as cheaply as possible while retaining good classification performance. Compare explicit LLMs of decreasing size and multiple prompts on Financial PhraseBank and a separately collected recent-news test set.
 
-**Status:** data preparation and the evaluation harness are implemented and tested offline. No live inference results are claimed. All 76 recent-news labels are currently provisional pending human review.
+**Status:** data preparation, live inference, staged prompt selection, local-model support and chart generation are implemented. The November 29 smoke comparison is saved under ignored `results/`; the November 30 budgeted experiment is documented below. All 76 recent-news labels are currently provisional pending human review.
+
+## Staged experiment and charts
+
+`src/experiment.py` runs the eight fixed strategies on a shared PhraseBank validation sample, freezes the winner by macro-F1 (then cost and prompt length), and evaluates that exact prompt on both held-out datasets. `configs/model_comparison.json` adds the frontier reference, Gemini Flash, the three hosted Gemma sizes, and a genuinely local 4-bit Gemma 1B model. Model size is unknown for the closed models. The local model weights are pinned to a Hugging Face commit and run with MLX on Apple Silicon.
+
+```bash
+# Analysis dependencies; local inference additionally needs Apple Silicon.
+python -m pip install -r requirements-analysis.txt
+python -m pip install -r requirements-local.txt
+
+# Load local credentials, then run the budgeted experiment.
+set -a
+source .env
+set +a
+python -m src.experiment --stage all --output-dir results/experiment-20261130-budgeted \
+  --prompt-size 25 --test-size 200 --budget-usd 4.99 --workers 4
+
+# Produce five standalone charts (PNG and PDF), tables and a report.
+python -m src.plot_results --experiment results/experiment-20261130-budgeted --allow-budget-trim
+```
+
+The budgeted protocol uses 25 shared validation items for all eight prompts, then 200 shared PhraseBank test items and all 76 recent-news items per model. This is a sampled, exploratory evaluation, not the full PhraseBank test split. Rate-limit rejections are retried with bounded adaptive backoff; ordinary classification failures are still scored as incorrect. An experiment-level spend guard reserves a conservative input/output allowance for in-flight calls and stops before exceeding its configured limit. The account's monthly key cap remains independent, and the driver also checks its remaining allowance. Changes to the experiment spend limit are logged separately without changing the fixed data/prompt protocol. A failed initial parallel attempt is retained separately; 28 successful responses were reused with provenance rather than billed again. Analysis and MLX dependencies were tested in the project virtual environment with Python 3.14 on an Apple M4 with 24 GB memory.
+
+The generated figures show prompt accuracy and macro-F1, frontier performance across datasets, all-model grouped comparisons, the measured Gemma size curve, and accuracy versus API cost. Accuracy charts have unadjusted 95% Wilson intervals. Paired bootstrap intervals for differences from the frontier are exported with the metrics. Lines do not impose a monotonic decline. Local API charges are zero; local compute/energy/hardware are not priced, so local inference is excluded from the API price scatter. The recent-news labels remain provisional.
+
+The [exported report and figures](reports/experiment-20261130/report.md) include row-level prediction CSVs, cost/accuracy tradeoffs and model settings for independent scoring without paying for another inference run. Raw API responses remain under ignored `results/`. The 12B standard endpoint became unavailable during the run; recovery used the same BF16 model through DeepInfra's priority endpoint, preserving successful responses and archiving unbilled rate-limit rejections.
+
+**Actual coverage:** the budget guard stopped Fable with 17 PhraseBank items unprocessed. Fable completed 183/200 PhraseBank items and all 76 recent-news items; the other five models completed 200/200 and 76/76. The main figures and matched summary use the same **183 PhraseBank items across all six models**, plus all 76 recent-news items. `full_run_summary.csv` preserves the five models' 200-item results, and `predictions.csv` preserves every completed request. Total experiment inference cost was **$4.942914**, excluding earlier smoke tests. A complete 200-item Fable comparison remains unfinished; successful responses are cached for a future explicitly budgeted continuation.
 
 ## Quick start
 
@@ -39,6 +67,8 @@ Edit [`configs/benchmark.json`](configs/benchmark.json) to set:
 The example models are **Gemma 3 27B, 12B and 4B**, a same-family size comparison. The IDs and listed parameter support were checked against OpenRouter's public model catalog on 2026-11-28; see [`configs/model_catalog_snapshot.json`](configs/model_catalog_snapshot.json). These are starting options, not a final claim about the best models. Model availability and prices can change.
 
 The three example prompts are a minimal instruction, a financial interpretation rubric, and a few-shot instruction with **synthetic examples**. Each requests only one label. No gold label, reference headline, company metadata or source article is sent to the model—only the cleaned `text` and the chosen prompt.
+
+A separate [eight-strategy prompt set](prompts/strategies_v1/README.md) and [`configs/frontier_prompts.json`](configs/frontier_prompts.json) prepare the frontier-only prompt-selection experiment. The original three-prompt config and prior run inputs are preserved. The new config uses only PhraseBank validation rows. Paid frontier access currently requires account funding; the configured $5 monthly key cap does not itself provide credits.
 
 Every request specifies one model; automatic model selection and model fallbacks are absent. Provider fallback is disabled and providers must support the supplied parameters. The default chooses a provider by price. For stricter reproducibility, add a single-provider restriction, e.g. `"only": ["provider-slug"]`, and compatible `quantizations` to `provider`. Obtain supported provider slugs from the selected model's current OpenRouter endpoints. Different serving providers/quantizations can affect results, even for the same model. Returned model/provider and raw usage are logged; temperature zero does not guarantee identical outputs.
 

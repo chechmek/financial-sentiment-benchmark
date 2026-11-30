@@ -1,0 +1,16 @@
+{
+  "prompt_size": 25,
+  "test_size": 200,
+  "seed": 42,
+  "selection_metric": "macro_f1",
+  "model_names": [
+    "fable-5.2",
+    "gemini-flash",
+    "gemma-27b",
+    "gemma-12b",
+    "gemma-4b",
+    "gemma-1b-local"
+  ],
+  "out_of_sample_size": 76,
+  "budget_usd": 4.99
+}

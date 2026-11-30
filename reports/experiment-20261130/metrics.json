@@ -1,0 +1,2183 @@
+{
+  "prompt_selection": [
+    {
+      "dataset": "phrasebank",
+      "model": "fable-5.2",
+      "prompt": "zero_shot",
+      "planned_n": 25,
+      "complete": true,
+      "n": 25,
+      "accuracy": 0.92,
+      "macro_f1": 0.9071320836026718,
+      "balanced_accuracy": 0.9523809523809523,
+      "majority_baseline_accuracy": 0.56,
+      "valid_outputs": 25,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.22672,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.22672,
+      "cost_per_1000_usd": 9.0688,
+      "mean_latency_seconds": 18.425959030045195,
+      "prompt_tokens": 3885,
+      "completion_tokens": 4891,
+      "per_class": {
+        "negative": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "support": 3
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.9230769230769231,
+          "support": 14
+        },
+        "positive": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 3,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 12,
+          "positive": 1,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 8,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank",
+      "model": "fable-5.2",
+      "prompt": "role",
+      "planned_n": 25,
+      "complete": true,
+      "n": 25,
+      "accuracy": 0.92,
+      "macro_f1": 0.9071320836026718,
+      "balanced_accuracy": 0.9523809523809523,
+      "majority_baseline_accuracy": 0.56,
+      "valid_outputs": 25,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.2418,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.2418,
+      "cost_per_1000_usd": 9.672,
+      "mean_latency_seconds": 9.00182068827562,
+      "prompt_tokens": 4660,
+      "completion_tokens": 5113,
+      "per_class": {
+        "negative": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "support": 3
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.9230769230769231,
+          "support": 14
+        },
+        "positive": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 3,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 12,
+          "positive": 1,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 8,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank",
+      "model": "fable-5.2",
+      "prompt": "financial_rules",
+      "planned_n": 25,
+      "complete": true,
+      "n": 25,
+      "accuracy": 0.84,
+      "macro_f1": 0.8101851851851851,
+      "balanced_accuracy": 0.7996031746031745,
+      "majority_baseline_accuracy": 0.56,
+      "valid_outputs": 24,
+      "api_errors": 0,
+      "invalid_outputs": 1,
+      "known_cost_usd": 0.3144,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.3144,
+      "cost_per_1000_usd": 12.576,
+      "mean_latency_seconds": 13.815249273316004,
+      "prompt_tokens": 5810,
+      "completion_tokens": 6698,
+      "per_class": {
+        "negative": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "support": 3
+        },
+        "neutral": {
+          "precision": 0.9230769230769231,
+          "recall": 0.8571428571428571,
+          "f1": 0.8888888888888888,
+          "support": 14
+        },
+        "positive": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 2,
+          "neutral": 1,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 12,
+          "positive": 1,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 7,
+          "invalid_or_error": 1
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank",
+      "model": "fable-5.2",
+      "prompt": "decomposition",
+      "planned_n": 25,
+      "complete": true,
+      "n": 25,
+      "accuracy": 0.92,
+      "macro_f1": 0.9071320836026718,
+      "balanced_accuracy": 0.9523809523809523,
+      "majority_baseline_accuracy": 0.56,
+      "valid_outputs": 25,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.25508,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.25508,
+      "cost_per_1000_usd": 10.203199999999999,
+      "mean_latency_seconds": 11.967626695123036,
+      "prompt_tokens": 4910,
+      "completion_tokens": 5395,
+      "per_class": {
+        "negative": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "support": 3
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.9230769230769231,
+          "support": 14
+        },
+        "positive": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 3,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 12,
+          "positive": 1,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 8,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank",
+      "model": "fable-5.2",
+      "prompt": "one_shot",
+      "planned_n": 25,
+      "complete": true,
+      "n": 25,
+      "accuracy": 0.88,
+      "macro_f1": 0.8753439153439153,
+      "balanced_accuracy": 0.9285714285714286,
+      "majority_baseline_accuracy": 0.56,
+      "valid_outputs": 25,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.29816,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.29816,
+      "cost_per_1000_usd": 11.9264,
+      "mean_latency_seconds": 27.312562993282917,
+      "prompt_tokens": 4910,
+      "completion_tokens": 6472,
+      "per_class": {
+        "negative": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "support": 3
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.7857142857142857,
+          "f1": 0.88,
+          "support": 14
+        },
+        "positive": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 3,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 11,
+          "positive": 2,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 8,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank",
+      "model": "fable-5.2",
+      "prompt": "few_shot",
+      "planned_n": 25,
+      "complete": true,
+      "n": 25,
+      "accuracy": 0.92,
+      "macro_f1": 0.9071320836026718,
+      "balanced_accuracy": 0.9523809523809523,
+      "majority_baseline_accuracy": 0.56,
+      "valid_outputs": 25,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.26932,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.26932,
+      "cost_per_1000_usd": 10.7728,
+      "mean_latency_seconds": 19.352009446604644,
+      "prompt_tokens": 6435,
+      "completion_tokens": 5446,
+      "per_class": {
+        "negative": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "support": 3
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.9230769230769231,
+          "support": 14
+        },
+        "positive": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 3,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 12,
+          "positive": 1,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 8,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank",
+      "model": "fable-5.2",
+      "prompt": "label_comparison",
+      "planned_n": 25,
+      "complete": true,
+      "n": 25,
+      "accuracy": 0.92,
+      "macro_f1": 0.9071320836026718,
+      "balanced_accuracy": 0.9523809523809523,
+      "majority_baseline_accuracy": 0.56,
+      "valid_outputs": 25,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.2704,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.2704,
+      "cost_per_1000_usd": 10.815999999999999,
+      "mean_latency_seconds": 17.885084926639685,
+      "prompt_tokens": 5235,
+      "completion_tokens": 5713,
+      "per_class": {
+        "negative": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "support": 3
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.9230769230769231,
+          "support": 14
+        },
+        "positive": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 3,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 12,
+          "positive": 1,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 8,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank",
+      "model": "fable-5.2",
+      "prompt": "self_check",
+      "planned_n": 25,
+      "complete": true,
+      "n": 25,
+      "accuracy": 0.92,
+      "macro_f1": 0.9071320836026718,
+      "balanced_accuracy": 0.9523809523809523,
+      "majority_baseline_accuracy": 0.56,
+      "valid_outputs": 25,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.27656,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.27656,
+      "cost_per_1000_usd": 11.062399999999998,
+      "mean_latency_seconds": 18.89205763336038,
+      "prompt_tokens": 5410,
+      "completion_tokens": 5832,
+      "per_class": {
+        "negative": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "support": 3
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.9230769230769231,
+          "support": 14
+        },
+        "positive": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "support": 8
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 3,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 12,
+          "positive": 1,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 8,
+          "invalid_or_error": 0
+        }
+      }
+    }
+  ],
+  "model_comparison": [
+    {
+      "model": "fable-5.2",
+      "dataset": "phrasebank_test",
+      "prompt": "zero_shot",
+      "planned_n": 183,
+      "complete": true,
+      "n": 183,
+      "accuracy": 0.9016393442622951,
+      "macro_f1": 0.9051951691026012,
+      "balanced_accuracy": 0.908179012345679,
+      "majority_baseline_accuracy": 0.5901639344262295,
+      "valid_outputs": 183,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 1.896848,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 1.896848,
+      "cost_per_1000_usd": 10.36528961748634,
+      "mean_latency_seconds": 4.746879981271541,
+      "prompt_tokens": 28961,
+      "completion_tokens": 41629,
+      "per_class": {
+        "negative": {
+          "precision": 0.9629629629629629,
+          "recall": 0.9629629629629629,
+          "f1": 0.9629629629629629,
+          "support": 27
+        },
+        "neutral": {
+          "precision": 0.9245283018867925,
+          "recall": 0.9074074074074074,
+          "f1": 0.9158878504672897,
+          "support": 108
+        },
+        "positive": {
+          "precision": 0.82,
+          "recall": 0.8541666666666666,
+          "f1": 0.8367346938775511,
+          "support": 48
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 26,
+          "neutral": 1,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 98,
+          "positive": 9,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 7,
+          "positive": 41,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "model": "fable-5.2",
+      "dataset": "recent_news",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.8421052631578947,
+      "macro_f1": 0.8280766852195424,
+      "balanced_accuracy": 0.8258928571428571,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 75,
+      "api_errors": 0,
+      "invalid_outputs": 1,
+      "known_cost_usd": 0.839024,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.839024,
+      "cost_per_1000_usd": 11.03978947368421,
+      "mean_latency_seconds": 5.1180441507366545,
+      "prompt_tokens": 11828,
+      "completion_tokens": 18610,
+      "per_class": {
+        "negative": {
+          "precision": 0.8846153846153846,
+          "recall": 1.0,
+          "f1": 0.9387755102040817,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "f1": 0.6666666666666666,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.8529411764705882,
+          "recall": 0.90625,
+          "f1": 0.8787878787878788,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 23,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 3,
+          "neutral": 12,
+          "positive": 5,
+          "invalid_or_error": 1
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 3,
+          "positive": 29,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "model": "gemini-flash",
+      "dataset": "phrasebank_test",
+      "prompt": "zero_shot",
+      "planned_n": 183,
+      "complete": true,
+      "n": 183,
+      "accuracy": 0.8032786885245902,
+      "macro_f1": 0.8184887139369176,
+      "balanced_accuracy": 0.8626543209876544,
+      "majority_baseline_accuracy": 0.5901639344262295,
+      "valid_outputs": 183,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.02963475,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.02963475,
+      "cost_per_1000_usd": 0.16193852459016392,
+      "mean_latency_seconds": 1.9120187942247808,
+      "prompt_tokens": 17908,
+      "completion_tokens": 4321,
+      "per_class": {
+        "negative": {
+          "precision": 0.8620689655172413,
+          "recall": 0.9259259259259259,
+          "f1": 0.8928571428571429,
+          "support": 27
+        },
+        "neutral": {
+          "precision": 0.95,
+          "recall": 0.7037037037037037,
+          "f1": 0.8085106382978723,
+          "support": 108
+        },
+        "positive": {
+          "precision": 0.6216216216216216,
+          "recall": 0.9583333333333334,
+          "f1": 0.7540983606557377,
+          "support": 48
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 25,
+          "neutral": 2,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 4,
+          "neutral": 76,
+          "positive": 28,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 2,
+          "positive": 46,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "model": "gemini-flash",
+      "dataset": "recent_news",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.8421052631578947,
+      "macro_f1": 0.8184665170415992,
+      "balanced_accuracy": 0.8204365079365079,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 76,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.0166695,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.0166695,
+      "cost_per_1000_usd": 0.21933552631578948,
+      "mean_latency_seconds": 1.9730230361586252,
+      "prompt_tokens": 6961,
+      "completion_tokens": 3053,
+      "per_class": {
+        "negative": {
+          "precision": 0.8846153846153846,
+          "recall": 1.0,
+          "f1": 0.9387755102040817,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.8461538461538461,
+          "recall": 0.5238095238095238,
+          "f1": 0.6470588235294118,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.8108108108108109,
+          "recall": 0.9375,
+          "f1": 0.8695652173913043,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 23,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 3,
+          "neutral": 11,
+          "positive": 7,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 2,
+          "positive": 30,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "model": "gemma-27b",
+      "dataset": "phrasebank_test",
+      "prompt": "zero_shot",
+      "planned_n": 183,
+      "complete": true,
+      "n": 183,
+      "accuracy": 0.8087431693989071,
+      "macro_f1": 0.8087238432066018,
+      "balanced_accuracy": 0.8348765432098766,
+      "majority_baseline_accuracy": 0.5901639344262295,
+      "valid_outputs": 183,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.00163264,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.00163264,
+      "cost_per_1000_usd": 0.008921530054644808,
+      "mean_latency_seconds": 0.6359754132706152,
+      "prompt_tokens": 19372,
+      "completion_tokens": 518,
+      "per_class": {
+        "negative": {
+          "precision": 0.8064516129032258,
+          "recall": 0.9259259259259259,
+          "f1": 0.8620689655172413,
+          "support": 27
+        },
+        "neutral": {
+          "precision": 0.8854166666666666,
+          "recall": 0.7870370370370371,
+          "f1": 0.8333333333333334,
+          "support": 108
+        },
+        "positive": {
+          "precision": 0.6785714285714286,
+          "recall": 0.7916666666666666,
+          "f1": 0.7307692307692307,
+          "support": 48
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 25,
+          "neutral": 2,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 5,
+          "neutral": 85,
+          "positive": 18,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 1,
+          "neutral": 9,
+          "positive": 38,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "model": "gemma-27b",
+      "dataset": "recent_news",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.8552631578947368,
+      "macro_f1": 0.8327464788732394,
+      "balanced_accuracy": 0.8308531746031746,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 76,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.00063864,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.00063864,
+      "cost_per_1000_usd": 0.008403157894736842,
+      "mean_latency_seconds": 0.6758112516828604,
+      "prompt_tokens": 7569,
+      "completion_tokens": 207,
+      "per_class": {
+        "negative": {
+          "precision": 0.92,
+          "recall": 1.0,
+          "f1": 0.9583333333333334,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.9166666666666666,
+          "recall": 0.5238095238095238,
+          "f1": 0.6666666666666666,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.7948717948717948,
+          "recall": 0.96875,
+          "f1": 0.8732394366197183,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 23,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 2,
+          "neutral": 11,
+          "positive": 8,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 1,
+          "positive": 31,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "model": "gemma-12b",
+      "dataset": "phrasebank_test",
+      "prompt": "zero_shot",
+      "planned_n": 183,
+      "complete": true,
+      "n": 183,
+      "accuracy": 0.8087431693989071,
+      "macro_f1": 0.8205352350279886,
+      "balanced_accuracy": 0.8310185185185185,
+      "majority_baseline_accuracy": 0.5901639344262295,
+      "valid_outputs": 183,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.001537275,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.001537275,
+      "cost_per_1000_usd": 0.008400409836065574,
+      "mean_latency_seconds": 0.6868215665199585,
+      "prompt_tokens": 19372,
+      "completion_tokens": 375,
+      "per_class": {
+        "negative": {
+          "precision": 0.9259259259259259,
+          "recall": 0.9259259259259259,
+          "f1": 0.9259259259259259,
+          "support": 27
+        },
+        "neutral": {
+          "precision": 0.8686868686868687,
+          "recall": 0.7962962962962963,
+          "f1": 0.8309178743961353,
+          "support": 108
+        },
+        "positive": {
+          "precision": 0.6491228070175439,
+          "recall": 0.7708333333333334,
+          "f1": 0.7047619047619048,
+          "support": 48
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 25,
+          "neutral": 2,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 2,
+          "neutral": 86,
+          "positive": 20,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 11,
+          "positive": 37,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "model": "gemma-12b",
+      "dataset": "recent_news",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.8552631578947368,
+      "macro_f1": 0.8303854875283446,
+      "balanced_accuracy": 0.8308531746031746,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 76,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.000599375,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.000599375,
+      "cost_per_1000_usd": 0.007886513157894737,
+      "mean_latency_seconds": 0.883809438061833,
+      "prompt_tokens": 7569,
+      "completion_tokens": 152,
+      "per_class": {
+        "negative": {
+          "precision": 0.8846153846153846,
+          "recall": 1.0,
+          "f1": 0.9387755102040817,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.9166666666666666,
+          "recall": 0.5238095238095238,
+          "f1": 0.6666666666666666,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.8157894736842105,
+          "recall": 0.96875,
+          "f1": 0.8857142857142857,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 23,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 3,
+          "neutral": 11,
+          "positive": 7,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 1,
+          "positive": 31,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "model": "gemma-4b",
+      "dataset": "phrasebank_test",
+      "prompt": "zero_shot",
+      "planned_n": 183,
+      "complete": true,
+      "n": 183,
+      "accuracy": 0.3879781420765027,
+      "macro_f1": 0.4166012045037968,
+      "balanced_accuracy": 0.6334876543209876,
+      "majority_baseline_accuracy": 0.5901639344262295,
+      "valid_outputs": 182,
+      "api_errors": 0,
+      "invalid_outputs": 1,
+      "known_cost_usd": 0.00061921,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.00061921,
+      "cost_per_1000_usd": 0.0033836612021857925,
+      "mean_latency_seconds": 0.686489695556846,
+      "prompt_tokens": 20104,
+      "completion_tokens": 525,
+      "per_class": {
+        "negative": {
+          "precision": 0.65,
+          "recall": 0.9629629629629629,
+          "f1": 0.7761194029850746,
+          "support": 27
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 108
+        },
+        "positive": {
+          "precision": 0.31690140845070425,
+          "recall": 0.9375,
+          "f1": 0.47368421052631576,
+          "support": 48
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 26,
+          "neutral": 0,
+          "positive": 1,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 11,
+          "neutral": 0,
+          "positive": 96,
+          "invalid_or_error": 1
+        },
+        "positive": {
+          "negative": 3,
+          "neutral": 0,
+          "positive": 45,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "model": "gemma-4b",
+      "dataset": "recent_news",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.6710526315789473,
+      "macro_f1": 0.5369978858350951,
+      "balanced_accuracy": 0.6086956521739131,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 76,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.0002308,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.0002308,
+      "cost_per_1000_usd": 0.003036842105263158,
+      "mean_latency_seconds": 0.7000295701880915,
+      "prompt_tokens": 7873,
+      "completion_tokens": 212,
+      "per_class": {
+        "negative": {
+          "precision": 0.95,
+          "recall": 0.8260869565217391,
+          "f1": 0.8837209302325582,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 19,
+          "neutral": 0,
+          "positive": 4,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 0,
+          "positive": 20,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 32,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "model": "gemma-1b-local",
+      "dataset": "phrasebank_test",
+      "prompt": "zero_shot",
+      "planned_n": 183,
+      "complete": true,
+      "n": 183,
+      "accuracy": 0.7431693989071039,
+      "macro_f1": 0.719158853752847,
+      "balanced_accuracy": 0.7669753086419753,
+      "majority_baseline_accuracy": 0.5901639344262295,
+      "valid_outputs": 183,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0,
+      "cost_per_1000_usd": 0.0,
+      "mean_latency_seconds": 0.15730211248238382,
+      "prompt_tokens": 19372,
+      "completion_tokens": 367,
+      "per_class": {
+        "negative": {
+          "precision": 0.5813953488372093,
+          "recall": 0.9259259259259259,
+          "f1": 0.7142857142857143,
+          "support": 27
+        },
+        "neutral": {
+          "precision": 0.8526315789473684,
+          "recall": 0.75,
+          "f1": 0.7980295566502463,
+          "support": 108
+        },
+        "positive": {
+          "precision": 0.6666666666666666,
+          "recall": 0.625,
+          "f1": 0.6451612903225806,
+          "support": 48
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 25,
+          "neutral": 2,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 12,
+          "neutral": 81,
+          "positive": 15,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 6,
+          "neutral": 12,
+          "positive": 30,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "model": "gemma-1b-local",
+      "dataset": "recent_news",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.7368421052631579,
+      "macro_f1": 0.6510083221441684,
+      "balanced_accuracy": 0.6989087301587301,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 76,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0,
+      "cost_per_1000_usd": 0.0,
+      "mean_latency_seconds": 0.17337576156531118,
+      "prompt_tokens": 7569,
+      "completion_tokens": 164,
+      "per_class": {
+        "negative": {
+          "precision": 0.6388888888888888,
+          "recall": 1.0,
+          "f1": 0.7796610169491526,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.8,
+          "recall": 0.19047619047619047,
+          "f1": 0.3076923076923077,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.8285714285714286,
+          "recall": 0.90625,
+          "f1": 0.8656716417910447,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 23,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 11,
+          "neutral": 4,
+          "positive": 6,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 2,
+          "neutral": 1,
+          "positive": 29,
+          "invalid_or_error": 0
+        }
+      }
+    }
+  ],
+  "original_run_metrics": [
+    {
+      "dataset": "recent_news",
+      "model": "fable-5.2",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.8421052631578947,
+      "macro_f1": 0.8280766852195424,
+      "balanced_accuracy": 0.8258928571428571,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 75,
+      "api_errors": 0,
+      "invalid_outputs": 1,
+      "known_cost_usd": 0.839024,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.839024,
+      "cost_per_1000_usd": 11.03978947368421,
+      "mean_latency_seconds": 5.1180441507366545,
+      "prompt_tokens": 11828,
+      "completion_tokens": 18610,
+      "per_class": {
+        "negative": {
+          "precision": 0.8846153846153846,
+          "recall": 1.0,
+          "f1": 0.9387755102040817,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "f1": 0.6666666666666666,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.8529411764705882,
+          "recall": 0.90625,
+          "f1": 0.8787878787878788,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 23,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 3,
+          "neutral": 12,
+          "positive": 5,
+          "invalid_or_error": 1
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 3,
+          "positive": 29,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank_test",
+      "model": "fable-5.2",
+      "prompt": "zero_shot",
+      "planned_n": 200,
+      "complete": false,
+      "n": 183,
+      "accuracy": 0.9016393442622951,
+      "macro_f1": 0.9051951691026012,
+      "balanced_accuracy": 0.908179012345679,
+      "majority_baseline_accuracy": 0.5901639344262295,
+      "valid_outputs": 183,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 1.896848,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 1.896848,
+      "cost_per_1000_usd": 10.36528961748634,
+      "mean_latency_seconds": 4.746879981271541,
+      "prompt_tokens": 28961,
+      "completion_tokens": 41629,
+      "per_class": {
+        "negative": {
+          "precision": 0.9629629629629629,
+          "recall": 0.9629629629629629,
+          "f1": 0.9629629629629629,
+          "support": 27
+        },
+        "neutral": {
+          "precision": 0.9245283018867925,
+          "recall": 0.9074074074074074,
+          "f1": 0.9158878504672897,
+          "support": 108
+        },
+        "positive": {
+          "precision": 0.82,
+          "recall": 0.8541666666666666,
+          "f1": 0.8367346938775511,
+          "support": 48
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 26,
+          "neutral": 1,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 98,
+          "positive": 9,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 7,
+          "positive": 41,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "recent_news",
+      "model": "gemini-flash",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.8421052631578947,
+      "macro_f1": 0.8184665170415992,
+      "balanced_accuracy": 0.8204365079365079,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 76,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.0166695,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.0166695,
+      "cost_per_1000_usd": 0.21933552631578948,
+      "mean_latency_seconds": 1.9730230361586252,
+      "prompt_tokens": 6961,
+      "completion_tokens": 3053,
+      "per_class": {
+        "negative": {
+          "precision": 0.8846153846153846,
+          "recall": 1.0,
+          "f1": 0.9387755102040817,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.8461538461538461,
+          "recall": 0.5238095238095238,
+          "f1": 0.6470588235294118,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.8108108108108109,
+          "recall": 0.9375,
+          "f1": 0.8695652173913043,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 23,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 3,
+          "neutral": 11,
+          "positive": 7,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 2,
+          "positive": 30,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank_test",
+      "model": "gemini-flash",
+      "prompt": "zero_shot",
+      "planned_n": 200,
+      "complete": true,
+      "n": 200,
+      "accuracy": 0.795,
+      "macro_f1": 0.8098523186898554,
+      "balanced_accuracy": 0.8605921855921856,
+      "majority_baseline_accuracy": 0.6,
+      "valid_outputs": 200,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.03233025,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.03233025,
+      "cost_per_1000_usd": 0.16165125,
+      "mean_latency_seconds": 1.8768977744260338,
+      "prompt_tokens": 19542,
+      "completion_tokens": 4713,
+      "per_class": {
+        "negative": {
+          "precision": 0.8387096774193549,
+          "recall": 0.9285714285714286,
+          "f1": 0.8813559322033898,
+          "support": 28
+        },
+        "neutral": {
+          "precision": 0.9540229885057471,
+          "recall": 0.6916666666666667,
+          "f1": 0.8019323671497585,
+          "support": 120
+        },
+        "positive": {
+          "precision": 0.6097560975609756,
+          "recall": 0.9615384615384616,
+          "f1": 0.746268656716418,
+          "support": 52
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 26,
+          "neutral": 2,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 5,
+          "neutral": 83,
+          "positive": 32,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 2,
+          "positive": 50,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "recent_news",
+      "model": "gemma-12b",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.8552631578947368,
+      "macro_f1": 0.8303854875283446,
+      "balanced_accuracy": 0.8308531746031746,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 76,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.000599375,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.000599375,
+      "cost_per_1000_usd": 0.007886513157894737,
+      "mean_latency_seconds": 0.883809438061833,
+      "prompt_tokens": 7569,
+      "completion_tokens": 152,
+      "per_class": {
+        "negative": {
+          "precision": 0.8846153846153846,
+          "recall": 1.0,
+          "f1": 0.9387755102040817,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.9166666666666666,
+          "recall": 0.5238095238095238,
+          "f1": 0.6666666666666666,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.8157894736842105,
+          "recall": 0.96875,
+          "f1": 0.8857142857142857,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 23,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 3,
+          "neutral": 11,
+          "positive": 7,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 1,
+          "positive": 31,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank_test",
+      "model": "gemma-12b",
+      "prompt": "zero_shot",
+      "planned_n": 200,
+      "complete": true,
+      "n": 200,
+      "accuracy": 0.805,
+      "macro_f1": 0.814576470287801,
+      "balanced_accuracy": 0.8298229548229549,
+      "majority_baseline_accuracy": 0.6,
+      "valid_outputs": 200,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.0016779,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.0016779,
+      "cost_per_1000_usd": 0.0083895,
+      "mean_latency_seconds": 0.6789584112857119,
+      "prompt_tokens": 21142,
+      "completion_tokens": 410,
+      "per_class": {
+        "negative": {
+          "precision": 0.896551724137931,
+          "recall": 0.9285714285714286,
+          "f1": 0.9122807017543859,
+          "support": 28
+        },
+        "neutral": {
+          "precision": 0.8715596330275229,
+          "recall": 0.7916666666666666,
+          "f1": 0.8296943231441049,
+          "support": 120
+        },
+        "positive": {
+          "precision": 0.6451612903225806,
+          "recall": 0.7692307692307693,
+          "f1": 0.7017543859649122,
+          "support": 52
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 26,
+          "neutral": 2,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 3,
+          "neutral": 95,
+          "positive": 22,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 12,
+          "positive": 40,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "recent_news",
+      "model": "gemma-1b-local",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.7368421052631579,
+      "macro_f1": 0.6510083221441684,
+      "balanced_accuracy": 0.6989087301587301,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 76,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0,
+      "cost_per_1000_usd": 0.0,
+      "mean_latency_seconds": 0.17337576156531118,
+      "prompt_tokens": 7569,
+      "completion_tokens": 164,
+      "per_class": {
+        "negative": {
+          "precision": 0.6388888888888888,
+          "recall": 1.0,
+          "f1": 0.7796610169491526,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.8,
+          "recall": 0.19047619047619047,
+          "f1": 0.3076923076923077,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.8285714285714286,
+          "recall": 0.90625,
+          "f1": 0.8656716417910447,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 23,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 11,
+          "neutral": 4,
+          "positive": 6,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 2,
+          "neutral": 1,
+          "positive": 29,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank_test",
+      "model": "gemma-1b-local",
+      "prompt": "zero_shot",
+      "planned_n": 200,
+      "complete": true,
+      "n": 200,
+      "accuracy": 0.735,
+      "macro_f1": 0.7053520455290367,
+      "balanced_accuracy": 0.7582417582417582,
+      "majority_baseline_accuracy": 0.6,
+      "valid_outputs": 200,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0,
+      "cost_per_1000_usd": 0.0,
+      "mean_latency_seconds": 0.15719267022708663,
+      "prompt_tokens": 21142,
+      "completion_tokens": 401,
+      "per_class": {
+        "negative": {
+          "precision": 0.5531914893617021,
+          "recall": 0.9285714285714286,
+          "f1": 0.6933333333333334,
+          "support": 28
+        },
+        "neutral": {
+          "precision": 0.8490566037735849,
+          "recall": 0.75,
+          "f1": 0.7964601769911505,
+          "support": 120
+        },
+        "positive": {
+          "precision": 0.6595744680851063,
+          "recall": 0.5961538461538461,
+          "f1": 0.6262626262626263,
+          "support": 52
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 26,
+          "neutral": 2,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 14,
+          "neutral": 90,
+          "positive": 16,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 7,
+          "neutral": 14,
+          "positive": 31,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "recent_news",
+      "model": "gemma-27b",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.8552631578947368,
+      "macro_f1": 0.8327464788732394,
+      "balanced_accuracy": 0.8308531746031746,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 76,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.00063864,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.00063864,
+      "cost_per_1000_usd": 0.008403157894736842,
+      "mean_latency_seconds": 0.6758112516828604,
+      "prompt_tokens": 7569,
+      "completion_tokens": 207,
+      "per_class": {
+        "negative": {
+          "precision": 0.92,
+          "recall": 1.0,
+          "f1": 0.9583333333333334,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.9166666666666666,
+          "recall": 0.5238095238095238,
+          "f1": 0.6666666666666666,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.7948717948717948,
+          "recall": 0.96875,
+          "f1": 0.8732394366197183,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 23,
+          "neutral": 0,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 2,
+          "neutral": 11,
+          "positive": 8,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 1,
+          "positive": 31,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank_test",
+      "model": "gemma-27b",
+      "prompt": "zero_shot",
+      "planned_n": 200,
+      "complete": true,
+      "n": 200,
+      "accuracy": 0.805,
+      "macro_f1": 0.803327046762416,
+      "balanced_accuracy": 0.8334554334554335,
+      "majority_baseline_accuracy": 0.6,
+      "valid_outputs": 200,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.00178192,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.00178192,
+      "cost_per_1000_usd": 0.0089096,
+      "mean_latency_seconds": 0.6365155012626201,
+      "prompt_tokens": 21142,
+      "completion_tokens": 566,
+      "per_class": {
+        "negative": {
+          "precision": 0.7878787878787878,
+          "recall": 0.9285714285714286,
+          "f1": 0.8524590163934426,
+          "support": 28
+        },
+        "neutral": {
+          "precision": 0.8867924528301887,
+          "recall": 0.7833333333333333,
+          "f1": 0.831858407079646,
+          "support": 120
+        },
+        "positive": {
+          "precision": 0.6721311475409836,
+          "recall": 0.7884615384615384,
+          "f1": 0.7256637168141593,
+          "support": 52
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 26,
+          "neutral": 2,
+          "positive": 0,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 6,
+          "neutral": 94,
+          "positive": 20,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 1,
+          "neutral": 10,
+          "positive": 41,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "recent_news",
+      "model": "gemma-4b",
+      "prompt": "zero_shot",
+      "planned_n": 76,
+      "complete": true,
+      "n": 76,
+      "accuracy": 0.6710526315789473,
+      "macro_f1": 0.5369978858350951,
+      "balanced_accuracy": 0.6086956521739131,
+      "majority_baseline_accuracy": 0.42105263157894735,
+      "valid_outputs": 76,
+      "api_errors": 0,
+      "invalid_outputs": 0,
+      "known_cost_usd": 0.0002308,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.0002308,
+      "cost_per_1000_usd": 0.003036842105263158,
+      "mean_latency_seconds": 0.7000295701880915,
+      "prompt_tokens": 7873,
+      "completion_tokens": 212,
+      "per_class": {
+        "negative": {
+          "precision": 0.95,
+          "recall": 0.8260869565217391,
+          "f1": 0.8837209302325582,
+          "support": 23
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 21
+        },
+        "positive": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273,
+          "support": 32
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 19,
+          "neutral": 0,
+          "positive": 4,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 0,
+          "positive": 20,
+          "invalid_or_error": 0
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 32,
+          "invalid_or_error": 0
+        }
+      }
+    },
+    {
+      "dataset": "phrasebank_test",
+      "model": "gemma-4b",
+      "prompt": "zero_shot",
+      "planned_n": 200,
+      "complete": true,
+      "n": 200,
+      "accuracy": 0.375,
+      "macro_f1": 0.40736728060671723,
+      "balanced_accuracy": 0.6291208791208791,
+      "majority_baseline_accuracy": 0.6,
+      "valid_outputs": 199,
+      "api_errors": 0,
+      "invalid_outputs": 1,
+      "known_cost_usd": 0.00067342,
+      "unknown_cost_requests": 0,
+      "total_cost_usd": 0.00067342,
+      "cost_per_1000_usd": 0.0033671,
+      "mean_latency_seconds": 0.6928884701838252,
+      "prompt_tokens": 21942,
+      "completion_tokens": 574,
+      "per_class": {
+        "negative": {
+          "precision": 0.627906976744186,
+          "recall": 0.9642857142857143,
+          "f1": 0.7605633802816901,
+          "support": 28
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 120
+        },
+        "positive": {
+          "precision": 0.3076923076923077,
+          "recall": 0.9230769230769231,
+          "f1": 0.46153846153846156,
+          "support": 52
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 27,
+          "neutral": 0,
+          "positive": 1,
+          "invalid_or_error": 0
+        },
+        "neutral": {
+          "negative": 12,
+          "neutral": 0,
+          "positive": 107,
+          "invalid_or_error": 1
+        },
+        "positive": {
+          "negative": 4,
+          "neutral": 0,
+          "positive": 48,
+          "invalid_or_error": 0
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "budget_limited": true,
+    "shared_items": {
+      "phrasebank_test": 183,
+      "recent_news": 76
+    },
+    "original_runs": [
+      {
+        "model": "fable-5.2",
+        "dataset": "recent_news",
+        "planned_n": 76,
+        "n": 76,
+        "complete": true
+      },
+      {
+        "model": "fable-5.2",
+        "dataset": "phrasebank_test",
+        "planned_n": 200,
+        "n": 183,
+        "complete": false
+      },
+      {
+        "model": "gemini-flash",
+        "dataset": "recent_news",
+        "planned_n": 76,
+        "n": 76,
+        "complete": true
+      },
+      {
+        "model": "gemini-flash",
+        "dataset": "phrasebank_test",
+        "planned_n": 200,
+        "n": 200,
+        "complete": true
+      },
+      {
+        "model": "gemma-12b",
+        "dataset": "recent_news",
+        "planned_n": 76,
+        "n": 76,
+        "complete": true
+      },
+      {
+        "model": "gemma-12b",
+        "dataset": "phrasebank_test",
+        "planned_n": 200,
+        "n": 200,
+        "complete": true
+      },
+      {
+        "model": "gemma-1b-local",
+        "dataset": "recent_news",
+        "planned_n": 76,
+        "n": 76,
+        "complete": true
+      },
+      {
+        "model": "gemma-1b-local",
+        "dataset": "phrasebank_test",
+        "planned_n": 200,
+        "n": 200,
+        "complete": true
+      },
+      {
+        "model": "gemma-27b",
+        "dataset": "recent_news",
+        "planned_n": 76,
+        "n": 76,
+        "complete": true
+      },
+      {
+        "model": "gemma-27b",
+        "dataset": "phrasebank_test",
+        "planned_n": 200,
+        "n": 200,
+        "complete": true
+      },
+      {
+        "model": "gemma-4b",
+        "dataset": "recent_news",
+        "planned_n": 76,
+        "n": 76,
+        "complete": true
+      },
+      {
+        "model": "gemma-4b",
+        "dataset": "phrasebank_test",
+        "planned_n": 200,
+        "n": 200,
+        "complete": true
+      }
+    ]
+  },
+  "paired_accuracy_differences": {
+    "fable-5.2": {
+      "phrasebank_test": {
+        "accuracy_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recent_news": {
+        "accuracy_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "gemini-flash": {
+      "phrasebank_test": {
+        "accuracy_difference": -0.09836065573770492,
+        "ci95": [
+          -0.15846994535519127,
+          -0.04371584699453552
+        ]
+      },
+      "recent_news": {
+        "accuracy_difference": 0.0,
+        "ci95": [
+          -0.05263157894736842,
+          0.05263157894736842
+        ]
+      }
+    },
+    "gemma-27b": {
+      "phrasebank_test": {
+        "accuracy_difference": -0.09289617486338798,
+        "ci95": [
+          -0.15300546448087432,
+          -0.03278688524590164
+        ]
+      },
+      "recent_news": {
+        "accuracy_difference": 0.013157894736842105,
+        "ci95": [
+          -0.05263157894736842,
+          0.07894736842105263
+        ]
+      }
+    },
+    "gemma-12b": {
+      "phrasebank_test": {
+        "accuracy_difference": -0.09289617486338798,
+        "ci95": [
+          -0.14754098360655737,
+          -0.03825136612021858
+        ]
+      },
+      "recent_news": {
+        "accuracy_difference": 0.013157894736842105,
+        "ci95": [
+          -0.05263157894736842,
+          0.07894736842105263
+        ]
+      }
+    },
+    "gemma-4b": {
+      "phrasebank_test": {
+        "accuracy_difference": -0.5136612021857924,
+        "ci95": [
+          -0.5956284153005464,
+          -0.4262295081967213
+        ]
+      },
+      "recent_news": {
+        "accuracy_difference": -0.17105263157894737,
+        "ci95": [
+          -0.27631578947368424,
+          -0.06578947368421052
+        ]
+      }
+    },
+    "gemma-1b-local": {
+      "phrasebank_test": {
+        "accuracy_difference": -0.15846994535519127,
+        "ci95": [
+          -0.22950819672131148,
+          -0.08743169398907104
+        ]
+      },
+      "recent_news": {
+        "accuracy_difference": -0.10526315789473684,
+        "ci95": [
+          -0.21052631578947367,
+          -0.012828947368422846
+        ]
+      }
+    }
+  }
+}
