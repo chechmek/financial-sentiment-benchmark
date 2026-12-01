@@ -72,6 +72,35 @@ def plot_prompts(prompt_rows, selection, target):
 
 
 
+def plot_accuracy_cost(indexed, model_specs, order, labels, target):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.4), sharey=True)
+    largest_cost = max(indexed[(m, d)]["cost_per_1000_usd"] for m in order for d in DATASETS)
+    for ax, (d, title) in zip(axes, DATASETS.items()):
+        for i, m in enumerate(order):
+            r = indexed[(m, d)]
+            local = model_specs[m].get("backend") == "mlx"
+            color = ORANGE if local else TEAL if m == "fable-5.2" else BLUE
+            ax.scatter(r["cost_per_1000_usd"], r["accuracy"], s=70, color=color,
+                       marker="D" if local else "o", zorder=3)
+            label = "Gemma 3 1B (local)\n$0 API cost" if local else labels[m]
+            ax.annotate(label, (r["cost_per_1000_usd"], r["accuracy"]),
+                        xytext=(5, 8 if local else 7 if i % 2 == 0 else -15),
+                        textcoords="offset points", fontsize=8, va="bottom" if local else "baseline")
+        ax.set_xscale("symlog", linthresh=.001, linscale=.5)
+        ax.set_xlim(-.0003, largest_cost * 8)
+        ax.set_ylim(0, 1.12)
+        ax.set_xticks([0, .001, .01, .1, 1, 10])
+        ax.xaxis.set_major_formatter(ticker.FuncFormatter(lambda v, p: f"${v:g}"))
+        ax.set_xlabel("API cost per 1000 classifications")
+        ax.set_title(title)
+    axes[0].set_ylabel("Accuracy")
+    axes[0].yaxis.set_major_formatter(ticker.PercentFormatter(1))
+    fig.suptitle("Accuracy versus inference cost", fontsize=14)
+    export(fig, target, "05_accuracy_cost",
+           "Cost axis is linear from $0 to $0.001, then logarithmic. Local 1B: $0 API fees; laptop operating costs unpriced.\n"
+           "Costs reflect billed reasoning, cache effects and the prompts/items/providers used.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--experiment", type=Path, default=ROOT / "results/experiment-20261130-budgeted")
@@ -140,7 +169,7 @@ def main():
         ax.text(i, .025, f"{r['accuracy']:.1%}", color="white", ha="center", weight="bold")
         ax.scatter(i,r["majority_baseline_accuracy"],marker="D",color="white",edgecolors="#172B42",s=50,zorder=5)
     fig.suptitle(f"Fable 5.2 on held-out datasets · {PROMPTS[selection['prompt']]}",fontsize=13)
-    export(fig,target,"02_frontier_datasets", "Whiskers: 95% Wilson intervals. Diamonds: dataset-specific majority-class baselines.\nDatasets differ in class mix, source, date and text format; recent-news labels remain provisional.")
+    export(fig,target,"02_frontier_datasets", "Whiskers: 95% Wilson intervals. Diamonds: dataset-specific majority-class baselines.\nRecent-news labels are final; dataset mix, sources, dates and text formats differ.")
 
     fig, ax = plt.subplots(figsize=(12,5.6))
     x = np.arange(len(order))
@@ -169,24 +198,13 @@ def main():
     fig.suptitle("Does performance decline as Gemma gets smaller?",fontsize=14)
     export(fig,target,"04_gemma_size", "Lines connect measured values, not a fitted degradation curve. Whiskers: 95% Wilson intervals.\nThe 1B model runs locally with 4-bit quantization; serving and quantization are additional differences.")
 
-    fig,axes=plt.subplots(1,2,figsize=(12,5.4),sharey=True)
-    for ax,(d,title) in zip(axes,DATASETS.items()):
-        for i,m in enumerate(order):
-            if model_specs[m].get("backend")=="mlx":continue
-            r=indexed[(m,d)]
-            ax.scatter(r["cost_per_1000_usd"],r["accuracy"],s=70,color=TEAL if m=="fable-5.2" else BLUE,zorder=3)
-            ax.annotate(labels[m],(r["cost_per_1000_usd"],r["accuracy"]),xytext=(5,7 if i%2==0 else -15),textcoords="offset points",fontsize=8)
-        ax.set_xscale("log");ax.set_ylim(0,1.12);ax.margins(x=.35)
-        ax.xaxis.set_major_formatter(ticker.FuncFormatter(lambda v,p:f"${v:g}"))
-        ax.set_xlabel("Reported API cost per 1,000 classifications (log scale)");ax.set_title(title)
-    axes[0].set_ylabel("Accuracy");axes[0].yaxis.set_major_formatter(ticker.PercentFormatter(1))
-    fig.suptitle("Accuracy versus inference cost",fontsize=14)
-    export(fig,target,"05_accuracy_cost", "Costs include billed reasoning tokens and observed cache effects; they reflect these prompts/items/providers.\nLocal 1B is omitted: no API charge, but laptop compute, energy and hardware cost were not measured.")
+    plot_accuracy_cost(indexed, model_specs, order, labels, target)
 
     metrics=dict(prompt_selection=prompt_rows, model_comparison=model_rows, original_run_metrics=raw_model_rows,
                  coverage=coverage, paired_accuracy_differences=differences)
     (target/"metrics.json").write_text(json.dumps(metrics,indent=2)+"\n")
-    for name,data in (("protocol",protocol),("selected_prompt",selection)):
+    exported_selection = {**selection, "spec": {**selection["spec"], "path": f"prompts/{selection['prompt']}.json"}}
+    for name,data in (("protocol",protocol),("selected_prompt",exported_selection)):
         (target/f"{name}.json").write_text(json.dumps(data,indent=2)+"\n")
     (target/"coverage.json").write_text(json.dumps(coverage,indent=2)+"\n")
     with (target/"summary.csv").open("w",newline="") as f:
@@ -224,24 +242,24 @@ def main():
     tied=[PROMPTS[r["prompt"]] for r in prompt_rows if r["macro_f1"]==selection["validation_metrics"]["macro_f1"]]
     lines=["# Financial sentiment experiment", "",f"Frozen prompt: **{selection['prompt']}**. Selected on macro-F1 using {protocol['prompt_size']} shared PhraseBank validation items.","",
            f"Top macro-F1 was tied by {', '.join(tied)}. The fixed tie-break selected the lowest observed cost, then prompt length. This is not evidence that the chosen strategy is more accurate than the tied alternatives.","",
-           "## Prompt comparison","","| Strategy | Accuracy | Macro-F1 | API $/1,000 | Invalid outputs |","|---|---:|---:|---:|---:|"]
+           "## Prompt comparison","","| Strategy | Accuracy | Macro-F1 | Cost per 1000 |","|---|---:|---:|---:|"]
     if incomplete:
         stopped=incomplete[0]
         lines[2:2]=[f"**Budget-limited run:** Fable completed all {len(shared_ids['recent_news'])} recent-news items and {stopped['n']} of the planned {stopped['planned_n']} PhraseBank test items; {stopped['planned_n']-stopped['n']} remain unprocessed. The other five models completed all {stopped['planned_n']} PhraseBank items. Main tables and figures compare all six models on the same {len(shared_ids['phrasebank_test'])} PhraseBank items and the same {len(shared_ids['recent_news'])} recent-news items. The full available results are preserved separately in `full_run_summary.csv` and `predictions.csv`.",""]
     for r in prompt_rows:
-        lines.append(f"| {PROMPTS[r['prompt']]} | {r['accuracy']:.1%} | {r['macro_f1']:.3f} | ${r['cost_per_1000_usd']:.3f} | {r['invalid_outputs']} |")
-    lines += ["","## Held-out results","","| Model | Dataset | n | Accuracy | Macro-F1 | API $/1,000 | Invalid |","|---|---|---:|---:|---:|---:|---:|"]
-    for m in order:
-        for d in DATASETS:
+        lines.append(f"| {PROMPTS[r['prompt']]} | {r['accuracy']:.1%} | {r['macro_f1']:.3f} | ${r['cost_per_1000_usd']:.3f} |")
+    for d, heading in (("phrasebank_test", "PhraseBank results"), ("recent_news", "Out-of-sample results")):
+        lines += ["", f"## {heading}", "", "| Model | n | Accuracy | Macro-F1 | Cost per 1000 |", "|---|---:|---:|---:|---:|"]
+        for m in order:
             r=indexed[(m,d)];cost="No API bill*" if model_specs[m].get("backend")=="mlx" else f"${r['cost_per_1000_usd']:.4f}"
-            lines.append(f"| {labels[m]} | {DATASETS[d]} | {r['n']} | {r['accuracy']:.1%} | {r['macro_f1']:.3f} | {cost} | {r['invalid_outputs']} |")
+            lines.append(f"| {labels[m]} | {r['n']} | {r['accuracy']:.1%} | {r['macro_f1']:.3f} | {cost} |")
     api_cost=sum(r["total_cost_usd"] for r in raw_model_rows+prompt_rows)
     lines += ["",f"Reported API cost for prompt selection and final evaluation: **${api_cost:.6f}**. Earlier smoke tests are additional.","",
               "`tradeoffs.csv` gives each model's accuracy change in percentage points, paired bootstrap interval and API-fee reduction relative to Fable on the same items. A 100% API-fee reduction for local inference excludes laptop operating costs.","",
               "`predictions.csv` contains every completed model request, `matched_predictions.csv` contains the shared items used in the main figures, and `prompt_predictions.csv` contains prompt-selection responses. They publish labels, predictions, status and usage so scores can be independently recomputed without another API run. Full raw API responses and local credentials are not included in this report directory.","",
               "*Local API charges are zero; this is not a claim of zero economic inference cost. Quantized 1B weights are executed on this Apple Silicon laptop; model loading is outside per-item latency. Hosted latency includes service overhead and may depend on concurrent load. Client backoff/queue time is excluded where transport timing is available.","",
               "## Interpretation limits","","- PhraseBank test is a deterministic subset if n is below 969; recent news uses all 76 observations.",
-              "- The recent-news labels remain provisional. Finalize them before presenting definitive accuracy claims.",
+              "- All 76 recent-news labels were confirmed as final by the project owner on 30 November 2026. Archived prediction files retain the label-status metadata recorded at run time; the labels and scores are unchanged.",
               "- Prompt selection is exploratory because validation is small; no test labels were used to select or revise the prompt.",
               "- Recent-news examples were inspected during the initial data-quality audit before prompt design. Scored prompt ranking and the frozen choice used validation only, so this is not a completely blinded external evaluation.",
               "- Public PhraseBank may have appeared in model training. Training exposure is unknown, and recent publication alone does not prove that a news item was unseen.",
@@ -251,7 +269,7 @@ def main():
               "- The Gemma 12B standard endpoint was rate-limited after one response; remaining requests used DeepInfra's BF16 priority endpoint. Actual billed costs and serving metadata are retained. Rejected requests were archived separately and successful requests were reused.",
               "- Model size, price and performance are not assumed to decline monotonically.",
               "- The Fable run uses maximum reasoning effort with a 2,048-token completion cap; this is not an unconstrained leaderboard run.","",
-              "## Figures","",*[f"![{name}](./{name}.png)" for name in ["01_prompt_comparison","02_frontier_datasets","03_model_comparison","04_gemma_size","05_accuracy_cost"]],"",
+              "## Figures","",*[("![Accuracy versus inference cost, including local Gemma 1B](./05_accuracy_cost.png)\n\n" + 'Local Gemma 1B is included at $0 API cost in both panels. Laptop compute, energy and hardware costs are excluded; the cost axis is linear near zero and logarithmic above $0.001.') if name == "05_accuracy_cost" else f"![{name}](./{name}.png)" for name in ["01_prompt_comparison","02_frontier_datasets","03_model_comparison","04_gemma_size","05_accuracy_cost"]],"",
               "## Reproduction","",f"Raw run directory: `{root.relative_to(ROOT)}` (ignored by Git). Regenerate these figures with `python -m src.plot_results --experiment {root.relative_to(ROOT)} --output-dir {target.relative_to(ROOT)}`" + (" `--allow-budget-trim`. This flag explicitly aligns all models to the shared completed items after the verified budget stop." if incomplete else ".")]
     (target/"report.md").write_text("\n".join(lines)+"\n")
     print(f"Saved five PNG/PDF figures and report to {target}")

@@ -2,7 +2,7 @@
   "prompt": "zero_shot",
   "spec": {
     "name": "zero_shot",
-    "path": "prompts/strategies_v1/zero_shot.json"
+    "path": "prompts/zero_shot.json"
   },
   "snapshot": {
     "strategy": "Zero-shot baseline",

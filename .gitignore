@@ -34,4 +34,5 @@ logs/
 *~
 ~$*.xlsx
 
-# Raw sources and processed datasets are intentionally versioned.
+# Downloaded originals stay local; cleaned datasets are versioned.
+data/raw/

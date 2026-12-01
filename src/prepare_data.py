@@ -38,7 +38,7 @@ def write_csv(path, rows, fields=FIELDS):
 
 
 def assign_splits(rows, seed=42):
-    """One stratified 60/20/20 split, inherited by all agreement subsets."""
+    """Assign a fixed, stratified 60/20/20 train/validation/test split."""
     for label in LABELS:
         group = sorted((r for r in rows if r["label"] == label), key=lambda r: r["id"])
         random.Random(f"{seed}:{label}").shuffle(group)
@@ -74,16 +74,7 @@ def prepare_phrasebank(raw_dir, seed):
                    source="FinancialPhraseBank-v1.0", original_row=line_no)
         rows.append(row)
     assign_splits(rows, seed)
-    subsets = {"phrasebank_50": rows}
-    for agreement in ("66", "75", "All"):
-        name = f"Sentences_{agreement}Agree.txt"
-        keys = {text_key(line.rsplit("@", 1)[0]) for line in
-                (raw_dir / name).read_text(encoding="iso-8859-1").splitlines()}
-        subset_name = "phrasebank_allagree" if agreement == "All" else f"phrasebank_{agreement}"
-        subsets[subset_name] = [dict(r, label_status="human_unanimous" if agreement == "All"
-                                    else f"human_agreement_{agreement}") for r in rows
-                                if text_key(r["text"]) in keys]
-    return subsets, excluded
+    return {"phrasebank_50": rows}, excluded
 
 
 def prepare_recent(workbook):
@@ -149,18 +140,16 @@ def prepare(root=ROOT, seed=42):
                              label_status=dict(Counter(r["label_status"] for r in rows)),
                              flagged_ids=[r["id"] for r in rows if r["quality_flags"]])
     excluded += news_excluded
-    write_csv(root / "data/processed/exclusions.csv", excluded,
-              ["dataset", "original_row", "reason", "text", "label"])
-    sources = [root / "AF Out-of-Sample Dataset.xlsx", *sorted(raw.glob("Sentences_*.txt"))]
+    sources = [root / "AF Out-of-Sample Dataset.xlsx", raw / "Sentences_50Agree.txt"]
     manifest = dict(schema_version=1, seed=seed, split_fractions=dict(train=.6, validation=.2, test=.2),
                     cleaning="NFC Unicode, collapse whitespace, normalize label spelling; preserve financial text. "
                     "Remove same-label PhraseBank duplicates; exclude every row of conflicting text groups globally. "
-                    "All PhraseBank subsets inherit the broad dataset split. Recent news stays test-only.",
+                    "Assign fixed train/validation/test splits; recent news stays test-only.",
                     sources={str(p.relative_to(root)): digest(p) for p in sources},
                     datasets=summary, excluded_rows=len(excluded),
                     recent_news_phrasebank_normalized_overlap=len(overlap))
-    (root / "data/processed/manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print(json.dumps(summary, indent=2))
+    # Print preparation details without creating additional data artifacts.
+    print(json.dumps(manifest, indent=2))
     return datasets
 
 

@@ -14,6 +14,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONFIG = ROOT / "configs/experiment.json"
 LABELS = ("negative", "neutral", "positive")
 
 
@@ -109,8 +110,10 @@ class OpenRouterClient:
 
 
 def load_plan(config_path, dataset_names=None, model_names=None, prompt_names=None, limit=None):
-    config = read_json(config_path)
+    config = config_path if isinstance(config_path, dict) else read_json(config_path)
     dataset_names = config["default_datasets"] if dataset_names is None else dataset_names
+    if prompt_names is None:
+        prompt_names = config.get("default_prompts")
     models = config["models"] if model_names is None else [m for m in config["models"] if m["name"] in model_names]
     prompt_specs = config["prompts"] if prompt_names is None else [p for p in config["prompts"] if p["name"] in prompt_names]
     if not models or not prompt_specs or not dataset_names:
@@ -282,7 +285,7 @@ def run(plan, output_dir, client):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=ROOT / "configs/benchmark.json")
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--datasets", nargs="+")
     parser.add_argument("--models", nargs="+", help="Configured model names, not IDs")
     parser.add_argument("--prompts", nargs="+")

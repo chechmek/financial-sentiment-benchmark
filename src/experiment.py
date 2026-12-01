@@ -8,7 +8,21 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from .evaluate import ROOT, OpenRouterClient, RouterError, fingerprint, load_plan, read_json, run
+from .evaluate import DEFAULT_CONFIG, ROOT, OpenRouterClient, RouterError, fingerprint, load_plan, read_json, run
+
+
+def stage_config(stage):
+    """Derive both stages from the single final-experiment configuration."""
+    config = read_json(DEFAULT_CONFIG)
+    if stage == "prompts":
+        frontier = config["experiment"]["frontier_model"]
+        config["models"] = [m for m in config["models"] if m["name"] == frontier]
+        config["default_datasets"] = ["phrasebank"]
+        config["default_prompts"] = [p["name"] for p in config["prompts"]]
+        config["sample_size"] = config["experiment"]["prompt_size"]
+    elif stage != "models":
+        raise ValueError(f"Unknown experiment stage: {stage}")
+    return config
 
 
 class SpendGuard:
@@ -88,7 +102,7 @@ def select_prompt(root):
     summaries = []
     for path in sorted((root / "prompt_selection").glob("*/metrics.json")):
         summaries.extend(read_json(path))
-    config = read_json(ROOT / "configs/frontier_prompts.json")
+    config = stage_config("prompts")
     expected = {p["name"] for p in config["prompts"]}
     if {r["prompt"] for r in summaries} != expected or any(not r["complete"] or r["api_errors"] for r in summaries):
         raise ValueError("Prompt comparison is incomplete; do not select a winner")
@@ -122,13 +136,14 @@ def ledger_spend(root):
 
 
 def main():
+    defaults = read_json(DEFAULT_CONFIG)["experiment"]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("prompts", "models", "all"), default="all")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "results/experiment-20261130-budgeted")
-    parser.add_argument("--prompt-size", type=int, default=25)
-    parser.add_argument("--test-size", type=int, default=200, help="PhraseBank test rows; 0 uses all 969")
-    parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--budget-usd", type=float, default=4.99, help="Total API spend across resumed experiment")
+    parser.add_argument("--prompt-size", type=int, default=defaults["prompt_size"])
+    parser.add_argument("--test-size", type=int, default=defaults["test_size"], help="PhraseBank test rows; 0 uses all 969")
+    parser.add_argument("--workers", type=int, default=defaults["workers"])
+    parser.add_argument("--budget-usd", type=float, default=defaults["budget_usd"], help="Total API spend across resumed experiment")
     args = parser.parse_args()
     if args.test_size not in (0,) and args.test_size < 76:
         parser.error("Use at least 76 so every recent-news item is included")
@@ -139,7 +154,7 @@ def main():
     key_info = json.load(urlopen(Request("https://openrouter.ai/api/v1/key", headers=headers), timeout=30))["data"]
     catalog = json.load(urlopen("https://openrouter.ai/api/v1/models", timeout=30))
     prices = {m["id"]: m["pricing"] for m in catalog["data"]}
-    for model in read_json(ROOT / "configs/model_comparison.json")["models"]:
+    for model in stage_config("models")["models"]:
         if model.get("budget_pricing"):
             prices[model["id"]] = model["budget_pricing"]
     spent = ledger_spend(root)
@@ -148,7 +163,7 @@ def main():
     guard = SpendGuard(OpenRouterClient(key, timeout=120), prices, limit, spent)
     (root / "model_catalog.json").write_text(json.dumps(catalog, indent=2) + "\n")
     protocol = dict(prompt_size=args.prompt_size, test_size=args.test_size, seed=42,
-                    selection_metric="macro_f1", model_names=[m["name"] for m in read_json(ROOT / "configs/model_comparison.json")["models"]],
+                    selection_metric="macro_f1", model_names=[m["name"] for m in stage_config("models")["models"]],
                     out_of_sample_size=76, budget_usd=args.budget_usd)
     protocol_path = root / "protocol.json"
     if protocol_path.exists():
@@ -160,9 +175,10 @@ def main():
                 f.write(json.dumps({"previous": previous["budget_usd"], "current": protocol["budget_usd"]}) + "\n")
     protocol_path.write_text(json.dumps(protocol, indent=2) + "\n")
     if args.stage in ("prompts", "all"):
-        specs = read_json(ROOT / "configs/frontier_prompts.json")["prompts"]
+        config = stage_config("prompts")
+        specs = config["prompts"]
         def one_prompt(spec):
-            plan = load_plan(ROOT / "configs/frontier_prompts.json", prompt_names=[spec["name"]], limit=args.prompt_size)
+            plan = load_plan(config, prompt_names=[spec["name"]], limit=args.prompt_size)
             return run(plan, root / "prompt_selection" / spec["name"], guard)
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             futures = [pool.submit(one_prompt, spec) for spec in specs]
@@ -174,8 +190,9 @@ def main():
         selection = read_json(root / "selected_prompt.json")
         if fingerprint(read_json(ROOT / selection["spec"]["path"])) != selection["prompt_sha256"]:
             raise ValueError("Frozen prompt file was edited")
-        config = read_json(ROOT / "configs/model_comparison.json")
+        config = stage_config("models")
         config["prompts"] = [selection["spec"]]
+        config["default_prompts"] = [selection["prompt"]]
         selected_config = root / "comparison_config.json"
         selected_config.write_text(json.dumps(config, indent=2) + "\n")
         def one_model(model):

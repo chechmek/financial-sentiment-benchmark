@@ -6,6 +6,7 @@ from pathlib import Path
 from src.evaluate import (ROOT, RouterError, calculate_metrics, evaluate_one,
                           load_plan, make_payload, parse_label, run)
 from src.prepare_data import prepare_phrasebank, prepare_recent, text_key
+from src.experiment import stage_config
 
 
 class FakeRouter:
@@ -21,21 +22,19 @@ class FakeRouter:
 
 
 class CleaningTests(unittest.TestCase):
-    def test_conflicts_excluded_and_nested_subsets_share_splits(self):
+    @unittest.skipUnless((ROOT / "data/raw/financial_phrasebank/Sentences_50Agree.txt").exists(), "Optional raw PhraseBank source is not downloaded")
+    def test_conflicts_excluded_and_splits_reproducible(self):
         datasets, excluded = prepare_phrasebank(ROOT / "data/raw/financial_phrasebank", 42)
         broad = datasets["phrasebank_50"]
         self.assertEqual(len(broad), 4836)
         self.assertEqual(len(excluded), 10)
         self.assertEqual(sum(r["reason"] == "conflicting_labels" for r in excluded), 4)
         self.assertEqual(len({text_key(r["text"]) for r in broad}), len(broad))
-        by_id = {r["id"]: r for r in broad}
-        for subset in datasets.values():
-            for row in subset:
-                self.assertEqual(row["split"], by_id[row["id"]]["split"])
+        self.assertEqual(set(datasets), {"phrasebank_50"})
         again, _ = prepare_phrasebank(ROOT / "data/raw/financial_phrasebank", 42)
         self.assertEqual(datasets, again)
 
-    def test_recent_all_76_and_real_urls_and_provisional_labels(self):
+    def test_recent_all_76_and_real_urls_and_label_provenance(self):
         rows, excluded = prepare_recent(ROOT / "AF Out-of-Sample Dataset.xlsx")
         self.assertEqual(len(rows), 76)
         self.assertEqual(excluded, [])
@@ -47,7 +46,7 @@ class CleaningTests(unittest.TestCase):
 
 class EvaluationTests(unittest.TestCase):
     def test_frontier_prompt_set_has_shared_definitions_and_no_test_data(self):
-        plan = load_plan(ROOT / "configs/frontier_prompts.json", limit=2)
+        plan = load_plan(stage_config("prompts"), limit=2)
         self.assertEqual(len(plan["prompts"]), 8)
         self.assertEqual(set(plan["datasets"]), {"phrasebank"})
         self.assertTrue(all(r["split"] == "validation" for r in plan["datasets"]["phrasebank"]))
@@ -78,14 +77,14 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(metrics["confusion_matrix"]["negative"]["invalid_or_error"], 1)
 
     def test_payload_never_contains_gold_or_reference_metadata(self):
-        plan = load_plan(ROOT / "configs/benchmark.json", limit=1)
+        plan = load_plan(ROOT / "configs/experiment.json", model_names=["gemma-4b"], limit=1)
         row = next(iter(plan["datasets"].values()))[0]
         payload = make_payload(plan["config"], plan["models"][0], plan["prompts"][0], row["text"])
         self.assertEqual(set(payload), {"model", "stream", "provider", "messages", "temperature", "max_tokens"})
         self.assertEqual(payload["messages"][1]["content"], "News:\n" + row["text"])
 
     def test_resume_does_not_repeat_requests_and_rejects_changed_plan(self):
-        plan = load_plan(ROOT / "configs/benchmark.json", model_names=["gemma-4b"], prompt_names=["minimal"], limit=2)
+        plan = load_plan(ROOT / "configs/experiment.json", dataset_names=["recent_news"], model_names=["gemma-4b"], prompt_names=["zero_shot"], limit=2)
         plan["config"]["request_delay_seconds"] = 0
         client = FakeRouter()
         with tempfile.TemporaryDirectory() as directory:
@@ -115,7 +114,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertIsNone(record["prediction"])
 
     def test_fatal_api_failure_is_saved_without_retry(self):
-        plan = load_plan(ROOT / "configs/benchmark.json", model_names=["gemma-4b"], prompt_names=["minimal"], limit=2)
+        plan = load_plan(ROOT / "configs/experiment.json", model_names=["gemma-4b"], prompt_names=["zero_shot"], limit=2)
         class Broken:
             calls = 0
             def complete(self, payload):

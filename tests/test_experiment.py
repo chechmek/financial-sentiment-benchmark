@@ -43,14 +43,14 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(client.calls,1)
 
     def test_frontier_removes_temperature_and_preserves_provider(self):
-        plan=load_plan(ROOT/"configs/model_comparison.json", model_names=["fable-5.2"],limit=76)
+        plan=load_plan(ROOT/"configs/experiment.json", model_names=["fable-5.2"],limit=76)
         payload=make_payload(plan["config"],plan["models"][0],plan["prompts"][0],"news")
         self.assertNotIn("temperature",payload)
         self.assertEqual(payload["provider"]["only"],["anthropic"])
         self.assertEqual(len(plan["datasets"]["recent_news"]),76)
 
     def test_selection_requires_complete_candidate_set_and_freezes(self):
-        specs=json.loads((ROOT/"configs/frontier_prompts.json").read_text())["prompts"]
+        specs=json.loads((ROOT/"configs/experiment.json").read_text())["prompts"]
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
             with self.assertRaises(ValueError):select_prompt(root)
