@@ -12,8 +12,6 @@ This repository contains the **November 30 budgeted experiment**. Start with the
 
 The planned PhraseBank sample was 200 items. The budget guard stopped Fable at 183, so the main comparison uses the **same 183 items for every model**, plus all 76 out-of-sample items. Total experiment API cost was **$4.942914**. Table costs are **per 1000 classifications**, not total spend. Local Gemma has $0 API fees; laptop operating costs were not measured.
 
-The out-of-sample labels are final, confirmed by the project owner on November 30, 2026. Accuracy, macro-F1, model settings and row-level predictions are included in the report folder.
-
 ## Repository layout
 
 ```text
